@@ -1,0 +1,59 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Subjects - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-book"></i> Subjects</h2>
+        <a href="{% url 'subject_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Subject
+        </a>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Subject Name</th>
+                            <th>Code</th>
+                            <th>Teacher</th>
+                            <th>Classes</th>
+                            <th>Max Marks</th>
+                            <th>Pass Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for subject in subjects %}
+                        <tr>
+                            <td>{{ subject.name }}</td>
+                            <td><code>{{ subject.code }}</code></td>
+                            <td>{{ subject.teacher.get_full_name|default:"Not Assigned" }}</td>
+                            <td>
+                                {% for class in subject.classes.all %}
+                                <span class="badge bg-secondary">{{ class.name }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>{{ subject.max_marks }}</td>
+                            <td>{{ subject.pass_marks }}</td>
+                            <td>
+                                <a href="{% url 'subject_update' subject.pk %}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No subjects found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Mark Attendance - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-calendar-check"></i> Mark Individual Attendance</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Student</label>
+                            {{ form.student }}
+                            {% if form.student.errors %}
+                            <div class="text-danger">{{ form.student.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            {{ form.date }}
+                            {% if form.date.errors %}
+                            <div class="text-danger">{{ form.date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                            <div class="text-danger">{{ form.status.errors }}</div>
+                            {% endif %}
+                            <div class="form-text">
+                                <span class="badge bg-success">P</span> Present &nbsp;
+                                <span class="badge bg-danger">A</span> Absent &nbsp;
+                                <span class="badge bg-warning">L</span> Late &nbsp;
+                                <span class="badge bg-info">E</span> Excused
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Remarks (Optional)</label>
+                            {{ form.remarks }}
+                            {% if form.remarks.errors %}
+                            <div class="text-danger">{{ form.remarks.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'attendance_list' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Attendance
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

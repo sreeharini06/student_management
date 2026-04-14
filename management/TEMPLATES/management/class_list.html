@@ -1,0 +1,44 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Classes - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-building"></i> Classes</h2>
+        <a href="{% url 'class_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Class
+        </a>
+    </div>
+    
+    <div class="row">
+        {% for class in classes %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ class.name }}</h5>
+                    <p class="card-text">
+                        <strong>Section:</strong> {{ class.section }}<br>
+                        <strong>Academic Year:</strong> {{ class.academic_year }}<br>
+                        <strong>Class Teacher:</strong> {{ class.class_teacher.get_full_name|default:"Not Assigned" }}<br>
+                        <strong>Total Students:</strong> {{ class.student_count }}
+                    </p>
+                    <a href="{% url 'class_update' class.pk %}" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a href="{% url 'student_list' %}?class={{ class.pk }}" class="btn btn-sm btn-info">
+                        <i class="bi bi-people"></i> View Students
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> No classes found. Add your first class!
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

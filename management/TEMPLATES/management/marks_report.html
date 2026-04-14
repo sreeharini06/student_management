@@ -1,0 +1,108 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Marks Report - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-clipboard-data"></i> Marks Report</h2>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Generate Report</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">{{ form.class_assigned.label }}</label>
+                        {{ form.class_assigned }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">{{ form.subject.label }}</label>
+                        {{ form.subject }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">{{ form.exam_type.label }}</label>
+                        {{ form.exam_type }}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-file-earmark-text"></i> Generate Report
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    {% if report_data %}
+    <div class="card">
+        <div class="card-header">
+            <h5>Report Results</h5>
+        </div>
+        <div class="card-body">
+            <div class="row text-center mb-4">
+                <div class="col-md-3">
+                    <h4 class="text-primary">{{ report_data.total_marks }}</h4>
+                    <p>Total Records</p>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-success">{{ report_data.average_marks }}%</h4>
+                    <p>Average Marks</p>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-success">{{ report_data.passed_count }}</h4>
+                    <p>Passed</p>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="text-danger">{{ report_data.failed_count }}</h4>
+                    <p>Failed</p>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Subject</th>
+                            <th>Exam Type</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mark in report_data.marks_records %}
+                        <tr>
+                            <td>{{ mark.student.roll_number }}</td>
+                            <td>{{ mark.student.get_full_name }}</td>
+                            <td>{{ mark.subject.name }}</td>
+                            <td>{{ mark.get_exam_type_display }}</td>
+                            <td>{{ mark.marks_obtained }}/{{ mark.max_marks }}</td>
+                            <td>{{ mark.get_percentage }}%</td>
+                            <td><span class="badge bg-success">{{ mark.get_grade }}</span></td>
+                            <td>
+                                {% if mark.is_pass %}
+                                <span class="badge bg-success">Pass</span>
+                                {% else %}
+                                <span class="badge bg-danger">Fail</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ mark.exam_date }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">No records found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

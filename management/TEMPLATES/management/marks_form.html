@@ -1,0 +1,89 @@
+{% extends 'management/base.html' %}
+
+{% block title %}{{ action }} Marks - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-clipboard-data"></i> {{ action }} Marks</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Student</label>
+                            {{ form.student }}
+                            {% if form.student.errors %}
+                            <div class="text-danger">{{ form.student.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <div class="text-danger">{{ form.subject.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Exam Type</label>
+                            {{ form.exam_type }}
+                            {% if form.exam_type.errors %}
+                            <div class="text-danger">{{ form.exam_type.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Marks Obtained</label>
+                                {{ form.marks_obtained }}
+                                {% if form.marks_obtained.errors %}
+                                <div class="text-danger">{{ form.marks_obtained.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Maximum Marks</label>
+                                {{ form.max_marks }}
+                                {% if form.max_marks.errors %}
+                                <div class="text-danger">{{ form.max_marks.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Exam Date</label>
+                            {{ form.exam_date }}
+                            {% if form.exam_date.errors %}
+                            <div class="text-danger">{{ form.exam_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Remarks (Optional)</label>
+                            {{ form.remarks }}
+                            {% if form.remarks.errors %}
+                            <div class="text-danger">{{ form.remarks.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'marks_list' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Marks
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

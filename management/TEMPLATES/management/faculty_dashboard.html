@@ -1,0 +1,181 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Faculty Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-primary">
+                <i class="bi bi-person-video3"></i> Faculty Dashboard
+            </h2>
+            <p class="text-muted">Teacher Control Panel</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">My Classes</h6>
+                            <h3 class="mb-0">{{ total_classes }}</h3>
+                        </div>
+                        <div class="fs-1 text-primary">
+                            <i class="bi bi-door-open-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">My Subjects</h6>
+                            <h3 class="mb-0">{{ total_subjects }}</h3>
+                        </div>
+                        <div class="fs-1 text-success">
+                            <i class="bi bi-book-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Total Students</h6>
+                            <h3 class="mb-0">{{ stats.total_students }}</h3>
+                        </div>
+                        <div class="fs-1 text-warning">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">Present Today</h6>
+                            <h3 class="mb-0">{{ stats.present_today }}</h3>
+                        </div>
+                        <div class="fs-1 text-info">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- My Classes -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-door-open"></i> My Classes</h5>
+                </div>
+                <div class="card-body">
+                    {% if classes_taught %}
+                        <div class="list-group">
+                            {% for class in classes_taught %}
+                            <a href="{% url 'student_list' %}?class={{ class.id }}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ class.name }}</h6>
+                                        <small class="text-muted">{{ class.section }}</small>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">View Students</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center mb-0">No classes assigned yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- My Subjects -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-book"></i> My Subjects</h5>
+                </div>
+                <div class="card-body">
+                    {% if subjects_taught %}
+                        <div class="list-group">
+                            {% for subject in subjects_taught %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ subject.name }}</h6>
+                                        <small class="text-muted">{{ subject.code }}</small>
+                                    </div>
+                                    <span class="badge bg-success">{{ subject.credits }} Credits</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center mb-0">No subjects assigned yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0 text-white"><i class="bi bi-lightning-fill"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="{% url 'faculty_add_student' %}" class="btn btn-primary w-100">
+                                <i class="bi bi-person-plus"></i> Register Student
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'attendance_bulk_mark' %}" class="btn btn-info w-100">
+                                <i class="bi bi-check-square"></i> Mark Attendance
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'marks_create' %}" class="btn btn-success w-100">
+                                <i class="bi bi-pencil-square"></i> Enter Marks
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'student_list' %}" class="btn btn-secondary w-100">
+                                <i class="bi bi-people"></i> View Students
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'reports_menu' %}" class="btn btn-warning w-100">
+                                <i class="bi bi-file-earmark-bar-graph"></i> Reports
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'management/base.html' %}
+
+{% block title %}{{ action }} Subject - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-book"></i> {{ action }} Subject</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Subject Name</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                <div class="text-danger">{{ form.name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Subject Code</label>
+                                {{ form.code }}
+                                {% if form.code.errors %}
+                                <div class="text-danger">{{ form.code.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Assign to Classes (Hold Ctrl to select multiple)</label>
+                            {{ form.classes }}
+                            {% if form.classes.errors %}
+                            <div class="text-danger">{{ form.classes.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Teacher</label>
+                            {{ form.teacher }}
+                            {% if form.teacher.errors %}
+                            <div class="text-danger">{{ form.teacher.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Maximum Marks</label>
+                                {{ form.max_marks }}
+                                {% if form.max_marks.errors %}
+                                <div class="text-danger">{{ form.max_marks.errors }}</div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Pass Marks</label>
+                                {{ form.pass_marks }}
+                                {% if form.pass_marks.errors %}
+                                <div class="text-danger">{{ form.pass_marks.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'subject_list' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Subject
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

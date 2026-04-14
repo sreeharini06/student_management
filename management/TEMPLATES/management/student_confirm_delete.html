@@ -1,0 +1,48 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Confirm Delete - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4><i class="bi bi-exclamation-triangle"></i> Confirm Deletion</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>Warning!</strong> This action will deactivate the following student:
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5>{{ student.get_full_name }}</h5>
+                        <p>
+                            <strong>Roll Number:</strong> {{ student.roll_number }}<br>
+                            <strong>Class:</strong> {{ student.class_assigned.name|default:"N/A" }}<br>
+                            <strong>Email:</strong> {{ student.email|default:"N/A" }}
+                        </p>
+                    </div>
+                    
+                    <p class="text-muted">
+                        <i class="bi bi-info-circle"></i> 
+                        The student will be marked as inactive. All attendance and marks records will be preserved.
+                    </p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'student_detail' student.pk %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Confirm Deactivation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

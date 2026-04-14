@@ -1,0 +1,93 @@
+{% extends 'management/base.html' %}
+{% load custom_filters %}
+
+{% block title %}Mark Attendance - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-calendar-check"></i> Bulk Attendance Marking</h4>
+                </div>
+                <div class="card-body">
+                    {% if not class_obj %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                {{ form.date }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Class</label>
+                                {{ form.class_assigned }}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-arrow-right"></i> Next
+                        </button>
+                        <a href="{% url 'attendance_list' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <strong>Class:</strong> {{ class_obj.name }} | <strong>Date:</strong> {{ date }}
+                    </div>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="date" value="{{ date }}">
+                        <input type="hidden" name="class_assigned" value="{{ class_obj.id }}">
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student Name</th>
+                                        <th>Status</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                    <tr>
+                                        <td>{{ student.roll_number }}</td>
+                                        <td>{{ student.get_full_name }}</td>
+                                        <td>
+                                            <select name="status_{{ student.id }}" class="form-select form-select-sm">
+                                                {% for value, label in status_choices %}
+                                                <option value="{{ value }}" {% if existing_attendance|get_item:student.id and existing_attendance|get_item:student.id.status == value %}selected{% elif value == 'P' %}selected{% endif %}>
+                                                    {{ label }}
+                                                </option>
+                                                {% endfor %}
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" name="remarks_{{ student.id }}" class="form-control form-control-sm" 
+                                                   placeholder="Optional remarks..." 
+                                                   value="{% if existing_attendance|get_item:student.id %}{{ existing_attendance|get_item:student.id.remarks }}{% endif %}">
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="{% url 'attendance_bulk_mark' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Attendance
+                            </button>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

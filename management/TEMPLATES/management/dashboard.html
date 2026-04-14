@@ -1,0 +1,288 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Dashboard - Student Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </h2>
+
+    {% if user_role == 'admin' %}
+    <!-- Admin Dashboard -->
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card bg-primary">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Total Students</h6>
+                    <h2>{{ stats.total_students }}</h2>
+                    <i class="bi bi-people-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card bg-success">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Total Classes</h6>
+                    <h2>{{ stats.total_classes }}</h2>
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card bg-info">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Total Subjects</h6>
+                    <h2>{{ stats.total_subjects }}</h2>
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card bg-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Present Today</h6>
+                    <h2>{{ stats.total_present_today }}</h2>
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-clock-history"></i> Recent Activities</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Description</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for activity in stats.recent_activities %}
+                                <tr>
+                                    <td>{{ activity.user.username }}</td>
+                                    <td><span class="badge bg-info">{{ activity.get_action_display }}</span></td>
+                                    <td>{{ activity.description }}</td>
+                                    <td><small>{{ activity.timestamp|timesince }} ago</small></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No recent activities</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-person-plus"></i> Recent Students</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for student in recent_students %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ student.get_full_name }}</strong><br>
+                                <small class="text-muted">{{ student.roll_number }}</small>
+                            </div>
+                            <a href="{% url 'student_detail' student.pk %}"
+                                class="btn btn-sm btn-outline-primary">View</a>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted">No students yet</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif user_role == 'teacher' %}
+    <!-- Teacher Dashboard -->
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-primary">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Classes Assigned</h6>
+                    <h2>{{ classes_taught.count }}</h2>
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-success">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Subjects Taught</h6>
+                    <h2>{{ subjects_taught.count }}</h2>
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-info">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Total Students</h6>
+                    <h2>{{ stats.total_students }}</h2>
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-building"></i> My Classes</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for class in classes_taught %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ class.name }} - {{ class.section }}
+                            <span class="badge bg-primary rounded-pill">{{ class.get_total_students }} students</span>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted">No classes assigned</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-book"></i> My Subjects</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for subject in subjects_taught %}
+                        <li class="list-group-item">
+                            <strong>{{ subject.name }}</strong> ({{ subject.code }})<br>
+                            <small class="text-muted">Max: {{ subject.max_marks }} | Pass: {{ subject.pass_marks
+                                }}</small>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted">No subjects assigned</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif user_role == 'student' %}
+    <!-- Student Dashboard -->
+    {% if student %}
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-primary">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Attendance</h6>
+                    <h2>{{ attendance_percentage }}%</h2>
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-success">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Average %</h6>
+                    <h2>{{ performance.average_percentage }}%</h2>
+                    <i class="bi bi-graph-up"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card stat-card bg-info">
+                <div class="card-body">
+                    <h6 class="card-title text-white-50">Total Exams</h6>
+                    <h2>{{ performance.total_exams }}</h2>
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-person-badge"></i> My Profile</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+                    <p><strong>Name:</strong> {{ student.get_full_name }}</p>
+                    <p><strong>Class:</strong> {{ student.class_assigned.name }}</p>
+                    <p><strong>Email:</strong> {{ student.email|default:"N/A" }}</p>
+                    <p><strong>Phone:</strong> {{ student.phone|default:"N/A" }}</p>
+                    <a href="{% url 'student_detail' student.pk %}" class="btn btn-primary">View Full Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-clipboard-check"></i> Recent Marks</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for mark in recent_marks %}
+                                <tr>
+                                    <td>{{ mark.subject.name }}</td>
+                                    <td>{{ mark.marks_obtained }}/{{ mark.max_marks }}</td>
+                                    <td><span class="badge bg-success">{{ mark.get_grade }}</span></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No marks recorded yet</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+        Your student profile is not set up. Please contact the administrator.
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
